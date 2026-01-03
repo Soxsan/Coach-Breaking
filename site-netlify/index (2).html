@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coach Breaking - 100+ Mouvements</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#E63946;--secondary:#7209B7;--tertiary:#00B4D8;--dark:#1a1a1a;--light:#f5f5f5;--success:#4CAF50;--warning:#FFC107}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Work Sans',sans-serif;background:linear-gradient(135deg,#1a1a1a 0%,#2d2d2d 100%);color:var(--light);min-height:100vh}
+h1,h2,h3{font-family:'Bangers',cursive;letter-spacing:2px}
+.container{max-width:1200px;margin:0 auto;padding:20px}
+.auth-container{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+.auth-box{background:rgba(255,255,255,0.05);border:3px solid var(--primary);border-radius:20px;padding:40px;max-width:400px;width:100%;box-shadow:0 20px 60px rgba(230,57,70,0.4)}
+.auth-logo{font-size:3rem;text-align:center;margin-bottom:10px;background:linear-gradient(135deg,var(--primary),var(--secondary),var(--tertiary));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.input-group{margin-bottom:20px}
+.input-group label{display:block;margin-bottom:8px;font-weight:600;color:var(--tertiary)}
+.input-group input,.input-group select{width:100%;padding:12px 15px;border:2px solid rgba(255,255,255,0.1);border-radius:10px;background:rgba(255,255,255,0.05);color:white;font-size:1rem;font-family:'Work Sans',sans-serif}
+.input-group input:focus,.input-group select:focus{outline:none;border-color:var(--primary);background:rgba(255,255,255,0.08)}
+.btn{width:100%;padding:15px;border:none;border-radius:10px;font-family:'Bangers',cursive;font-size:1.2rem;cursor:pointer;transition:all 0.3s;margin-top:10px}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--secondary));color:white;box-shadow:0 4px 15px rgba(230,57,70,0.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(230,57,70,0.6)}
+.btn-secondary{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+.btn-secondary:hover{background:var(--primary);color:white}
+.error-msg{background:rgba(244,67,54,0.2);border-left:4px solid #f44336;padding:10px 15px;border-radius:5px;margin-bottom:20px;font-size:0.9rem}
+.header{background:rgba(255,255,255,0.05);border:3px solid var(--primary);padding:20px;margin-bottom:30px;border-radius:15px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.title{font-size:2.5rem;background:linear-gradient(135deg,var(--primary),var(--secondary),var(--tertiary));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.btn-logout{padding:8px 20px;background:transparent;border:2px solid #f44336;color:#f44336;border-radius:8px;cursor:pointer;font-weight:600;font-family:'Work Sans',sans-serif}
+.btn-logout:hover{background:#f44336;color:white}
+.tabs{display:flex;gap:10px;margin-bottom:30px;flex-wrap:wrap}
+.tab{padding:12px 25px;background:rgba(255,255,255,0.05);border:2px solid transparent;border-radius:10px;cursor:pointer;font-weight:600;font-size:1.1rem;transition:all 0.3s}
+.tab:hover{background:rgba(255,255,255,0.1)}
+.tab.active{background:linear-gradient(135deg,var(--primary),var(--secondary));box-shadow:0 4px 15px rgba(230,57,70,0.4)}
+.cat-section{margin-bottom:30px;background:rgba(255,255,255,0.03);border:2px solid rgba(255,255,255,0.1);border-radius:15px;overflow:hidden}
+.cat-header{padding:20px;background:rgba(230,57,70,0.1);border-bottom:2px solid var(--primary);cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:all 0.3s}
+.cat-header:hover{background:rgba(230,57,70,0.2)}
+.cat-title{font-size:2rem;color:var(--primary)}
+.cat-count{font-family:'Bangers',cursive;font-size:1.5rem;color:var(--tertiary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;padding:20px}
+.card{background:rgba(255,255,255,0.05);border:2px solid rgba(255,255,255,0.1);border-radius:15px;padding:20px;cursor:pointer;transition:all 0.3s}
+.card:hover{transform:translateY(-5px);border-color:var(--primary);box-shadow:0 10px 30px rgba(230,57,70,0.3)}
+.card.locked{opacity:0.5;cursor:not-allowed}
+.card.locked:hover{transform:none;border-color:rgba(255,255,255,0.1);box-shadow:none}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.card-name{font-size:1.3rem;color:var(--tertiary);font-weight:700}
+.card-stars{font-size:1.3rem}
+.card-diff{color:var(--warning);font-size:0.85rem;margin-bottom:10px}
+.video-badge{display:inline-block;padding:5px 10px;background:rgba(0,180,216,0.2);border:1px solid var(--tertiary);border-radius:5px;font-size:0.75rem;margin-top:10px}
+.no-video-badge{background:rgba(255,193,7,0.2);border-color:var(--warning);color:var(--warning)}
+.locked-badge{display:inline-block;padding:5px 10px;background:rgba(244,67,54,0.2);border:1px solid #f44336;border-radius:5px;font-size:0.8rem;color:#f44336;margin-top:10px}
+.mastered-badge{padding:10px;background:rgba(76,175,80,0.2);border-radius:8px;text-align:center;color:var(--success);margin-top:10px;font-size:0.9rem}
+.prereqs{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.1)}
+.prereq-item{font-size:0.8rem;padding:5px;margin:3px 0;cursor:pointer}
+.prereq-item.done{color:var(--success)}
+.prereq-item.pending{color:rgba(255,255,255,0.7)}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px;overflow-y:auto}
+.modal-content{background:var(--dark);border:3px solid var(--primary);border-radius:20px;max-width:900px;width:100%;max-height:90vh;overflow-y:auto;padding:30px;position:relative}
+.modal-close{position:absolute;top:15px;right:15px;background:transparent;border:none;color:white;font-size:2rem;cursor:pointer;line-height:1;z-index:10}
+.modal-title{font-size:2rem;margin-bottom:20px;color:var(--primary)}
+.video-container{position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;margin-bottom:20px;background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center}
+.video-container iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.video-placeholder{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;color:var(--warning)}
+.validation-section{margin:20px 0;padding:20px;background:rgba(255,255,255,0.05);border-radius:10px}
+.slider-container{margin:20px 0}
+.slider-label{display:flex;justify-content:space-between;margin-bottom:10px;font-weight:600}
+.slider{width:100%;height:8px;border-radius:5px;background:rgba(255,255,255,0.1);outline:none;-webkit-appearance:none}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:25px;height:25px;border-radius:50%;background:var(--primary);cursor:pointer}
+.slider::-moz-range-thumb{width:25px;height:25px;border-radius:50%;background:var(--primary);cursor:pointer;border:none}
+.quality-opts{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.quality-opt{flex:1;min-width:110px;padding:12px;border:2px solid rgba(255,255,255,0.2);border-radius:8px;text-align:center;cursor:pointer;transition:all 0.3s;font-size:0.9rem}
+.quality-opt:hover{border-color:var(--primary)}
+.quality-opt.selected{border-color:var(--primary);background:rgba(230,57,70,0.2)}
+.btn-validate{width:100%;padding:15px;border:none;border-radius:10px;font-family:'Bangers',cursive;font-size:1.2rem;cursor:pointer;background:var(--success);color:white;transition:all 0.3s}
+.btn-validate:hover{transform:scale(1.05);box-shadow:0 5px 20px rgba(76,175,80,0.5)}
+.history-list{margin-top:20px}
+.history-item{padding:12px;background:rgba(0,0,0,0.3);border-radius:8px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;font-size:0.9rem}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:30px}
+.stat-card{background:linear-gradient(135deg,rgba(230,57,70,0.1),rgba(114,9,183,0.1));border:2px solid var(--primary);border-radius:15px;padding:25px;text-align:center}
+.stat-value{font-size:3rem;font-family:'Bangers',cursive;color:var(--primary)}
+.stat-label{font-size:1rem;color:rgba(255,255,255,0.7);margin-top:5px}
+.admin-section{background:rgba(114,9,183,0.1);border:2px solid var(--secondary);border-radius:15px;padding:30px;margin-bottom:30px}
+.admin-title{font-size:2rem;color:var(--secondary);margin-bottom:20px}
+@media (max-width:768px){.title{font-size:1.8rem}.grid,.stats-grid{grid-template-columns:1fr}.quality-opts{flex-direction:column}.quality-opt{min-width:100%}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn 0.5s ease-out}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect}=React;
+const LocalAuth={
+getCurrentUser:()=>{const u=localStorage.getItem('currentUser');return u?JSON.parse(u):null},
+signIn:(e,p)=>{const users=JSON.parse(localStorage.getItem('users')||'{}');const user=users[e];if(!user||user.password!==p)throw new Error('Email ou mot de passe incorrect');const cu={email:e,uid:user.uid};localStorage.setItem('currentUser',JSON.stringify(cu));return cu},
+signUp:(e,p)=>{const users=JSON.parse(localStorage.getItem('users')||'{}');if(users[e])throw new Error('Email deja utilise');const uid='user_'+Date.now();users[e]={password:p,uid};localStorage.setItem('users',JSON.stringify(users));const cu={email:e,uid};localStorage.setItem('currentUser',JSON.stringify(cu));return cu},
+signOut:()=>{localStorage.removeItem('currentUser')}
+};
+const getYouTubeId=(url)=>{if(!url)return null;const m=url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([^&?]+)/);return m?m[1]:null};
+const INITIAL_MOVES={"topRocks":[{"id":"tr1","name":"Indian Step","diff":1,"desc":"Le pas de base du toprock","yt":"https://www.youtube.com/shorts/CPZ5IOD3eP0","mt":"flow"},{"id":"tr2","name":"Cross Step","diff":1,"desc":"Pas croise classique","yt":"https://www.youtube.com/shorts/VAMDObedn70","mt":"flow"},{"id":"tr3","name":"Salsa Rock","diff":2,"desc":"Pas dansant latin","yt":"https://www.youtube.com/shorts/HDqmLp9nArA","mt":"flow"},{"id":"tr4","name":"March Step","diff":1,"desc":"Pas de marche","yt":"https://www.youtube.com/watch?v=GiiYRD00doY","mt":"flow"},{"id":"tr5","name":"Brooklyn Rock","diff":2,"desc":"Brooklyn Rock","yt":"https://www.youtube.com/shorts/nvgviq5ona0","mt":"flow"},{"id":"tr6","name":"Kick Step","diff":2,"desc":"Kick Step","yt":"https://www.youtube.com/shorts/59_iq0sfAno","mt":"flow"},{"id":"tr7","name":"Shuffle Step","diff":3,"desc":"Shuffle rapide","yt":"https://www.youtube.com/watch?v=p2JrE6JICKk","mt":"flow"},{"id":"tr8","name":"Outlaw Step","diff":3,"desc":"Outlaw Step","yt":"https://www.youtube.com/watch?v=2fzoH9xKU1k","mt":"flow"},{"id":"tr9","name":"Charlie Rock","diff":2,"desc":"Charlie Rock","yt":"https://www.youtube.com/shorts/JlEfNNXYWzM","mt":"flow"},{"id":"tr10","name":"Circus Step","diff":3,"desc":"Circus Step","yt":"","mt":"flow"},{"id":"tr11","name":"Side Step","diff":2,"desc":"Side Step","yt":"https://www.youtube.com/shorts/2g5vuEInofM","mt":"flow"},{"id":"tr12","name":"Crazy Legs","diff":4,"desc":"Crazy Legs toprock","yt":"","mt":"flow"},{"id":"tr13","name":"Happy Feet","diff":3,"desc":"Happy Feet","yt":"https://www.youtube.com/shorts/x__lLUsyOao","mt":"flow"},{"id":"tr14","name":"Front Step","diff":2,"desc":"Front Step","yt":"https://www.youtube.com/shorts/N-MjK2dSub8","mt":"flow"},{"id":"tr15","name":"Helicopter Step","diff":4,"desc":"Helicopter Step","yt":"https://www.youtube.com/shorts/m1-1ff29tpk","mt":"flow"}],"footwork":[{"id":"fw1","name":"6-step","diff":2,"desc":"Le footwork de base essentiel","yt":"https://www.youtube.com/watch?v=6797nFQw6xY","mt":"cycles"},{"id":"fw2","name":"3-step","diff":2,"prereq":["fw1"],"desc":"Variation rapide du 6-step","yt":"https://www.youtube.com/watch?v=frZ6OORWC_o","mt":"cycles"},{"id":"fw3","name":"5-step","diff":3,"prereq":["fw1"],"desc":"5-step","yt":"https://www.youtube.com/watch?v=mQbegdU0rcE","mt":"cycles"},{"id":"fw4","name":"2-step","diff":2,"prereq":["fw1"],"desc":"2-step rapide","yt":"https://www.youtube.com/watch?v=SM9mRKqALPI","mt":"cycles"},{"id":"fw5","name":"4-step","diff":3,"prereq":["fw1"],"desc":"4-step","yt":"https://www.youtube.com/watch?v=TuRRvIjKxrE","mt":"cycles"},{"id":"fw6","name":"1-step","diff":2,"prereq":["fw1"],"desc":"1-step","yt":"","mt":"cycles"},{"id":"fw7","name":"Baby 6-step","diff":3,"prereq":["fw1"],"desc":"6-step version basse","yt":"","mt":"cycles"},{"id":"fw8","name":"Walkover","diff":3,"prereq":["fw1"],"desc":"Walkover","yt":"","mt":"cycles"},{"id":"fw9","name":"CC (Crazy Commandos)","diff":5,"prereq":["fw1","fw2"],"desc":"Footwork complexe et style","yt":"https://www.youtube.com/watch?v=lhncYKa6Fds","mt":"cycles"},{"id":"fw10","name":"Pretzel","diff":5,"prereq":["fw1"],"desc":"Pretzel","yt":"https://www.youtube.com/shorts/lzqoJ3HIEp0","mt":"cycles"},{"id":"fw11","name":"Zulu Spin","diff":4,"prereq":["fw1"],"desc":"Zulu Spin","yt":"https://www.youtube.com/shorts/r5SKEk081hQ","mt":"rotations"},{"id":"fw12","name":"Scramble","diff":5,"prereq":["fw1","fw9"],"desc":"Scramble avance","yt":"","mt":"cycles"},{"id":"fw13","name":"Knee Rock","diff":4,"prereq":["fw1"],"desc":"Footwork sur les genoux","yt":"https://www.youtube.com/shorts/r5SKEk081hQ","mt":"cycles"},{"id":"fw14","name":"Shuffles","diff":4,"prereq":["fw1"],"desc":"Shuffles","yt":"https://www.youtube.com/watch?v=AVOy2pqYiak","mt":"cycles"},{"id":"fw15","name":"Hooks","diff":5,"prereq":["fw1","fw9"],"desc":"Hooks","yt":"https://www.youtube.com/watch?v=C3_8PrGO7QE","mt":"cycles"},{"id":"fw16","name":"Figure 4","diff":6,"prereq":["fw9","fw10"],"desc":"Figure 4","yt":"https://www.youtube.com/watch?v=ST5OC3EkYdA","mt":"cycles"},{"id":"fw17","name":"Spiderman","diff":7,"prereq":["fw9"],"desc":"Spiderman footwork","yt":"https://www.youtube.com/shorts/3iE4NplCOjo","mt":"cycles"},{"id":"fw18","name":"Jackhammer","diff":7,"prereq":["fw10"],"desc":"Jackhammer","yt":"","mt":"cycles"},{"id":"fw19","name":"Cricket","diff":8,"prereq":["fw9","fw10"],"desc":"Cricket","yt":"https://www.youtube.com/watch?v=2HGBcvBB-NI","mt":"cycles"},{"id":"fw20","name":"Hydro","diff":8,"prereq":["fw17"],"desc":"Hydro","yt":"","mt":"cycles"}],"freezes":[{"id":"fz1","name":"Baby Freeze","diff":2,"desc":"Le freeze de base","yt":"https://www.youtube.com/shorts/FScopsg3Nd8","mt":"duration"},{"id":"fz2","name":"Chair Freeze","diff":3,"prereq":["fz1"],"desc":"Freeze assis sur le bras","yt":"https://www.youtube.com/watch?v=k1ljcuOSafk","mt":"duration"},{"id":"fz3","name":"Shoulder Freeze","diff":3,"prereq":["fz1"],"desc":"Freeze sur epaule","yt":"https://www.youtube.com/shorts/taqF4FtSNTE","mt":"duration"},{"id":"fz4","name":"Turtle Freeze (Tracks)","diff":4,"prereq":["fz1","fz2"],"desc":"Freeze stable sur les coudes","yt":"https://www.youtube.com/watch?v=rZ_vZAdkl2E","mt":"duration"},{"id":"fz5","name":"Headstand","diff":3,"desc":"Freeze sur la tete","yt":"https://www.youtube.com/watch?v=2Mhp3f4K_gY","mt":"duration"},{"id":"fz6","name":"L-Kick Freeze","diff":5,"prereq":["fz1"],"desc":"L-Kick","yt":"https://www.youtube.com/watch?v=sJVbaqFPv9Y","mt":"duration"},{"id":"fz7","name":"Elbow Freeze","diff":6,"prereq":["fz4"],"desc":"Elbow Freeze","yt":"https://www.youtube.com/shorts/3zQUCDBpfjs","mt":"duration"},{"id":"fz8","name":"Forearm Freeze","diff":6,"prereq":["fz4"],"desc":"Forearm Freeze","yt":"https://www.youtube.com/shorts/dT_hMuWGKtc","mt":"duration"},{"id":"fz9","name":"Hollowback","diff":6,"prereq":["fz1","cond3"],"desc":"Hollowback","yt":"https://www.youtube.com/watch?v=LG02g6KQD78","mt":"duration"},{"id":"fz10","name":"Air Baby","diff":7,"prereq":["fz1"],"desc":"Air Baby","yt":"https://www.youtube.com/watch?v=TQmuzT6GsRw","mt":"duration"},{"id":"fz11","name":"Air Chair","diff":8,"prereq":["fz2","fz4"],"desc":"Air Chair","yt":"https://www.youtube.com/watch?v=eeJEyYwlkiM","mt":"duration"},{"id":"fz12","name":"Flag","diff":8,"prereq":["fz3","cond4"],"desc":"Human Flag","yt":"https://www.youtube.com/watch?v=vt3DNs6Hhlg","mt":"duration"},{"id":"fz13","name":"Invert","diff":7,"prereq":["fz5","fz4"],"desc":"Invert","yt":"https://www.youtube.com/shorts/Hflu4ZoDXyE","mt":"duration"},{"id":"fz14","name":"One Hand Freeze","diff":9,"prereq":["fz4","cond2"],"desc":"Freeze a 1 main","yt":"https://www.youtube.com/shorts/lq-Jx3DJBCE","mt":"duration"},{"id":"fz15","name":"Halo Freeze","diff":10,"prereq":["fz14"],"desc":"Halo","yt":"https://www.youtube.com/watch?v=KK_xAiZ28xk","mt":"duration"},{"id":"fz16","name":"Airtrack Freeze","diff":10,"prereq":["fz11","fz9"],"desc":"Airtrack","yt":"https://www.youtube.com/watch?v=VJC8-rYzRLo","mt":"duration"},{"id":"fz17","name":"Planche Freeze","diff":10,"prereq":["cond2"],"desc":"Planche","yt":"https://www.youtube.com/watch?v=ZrJo5VC4nE4","mt":"duration"},{"id":"fz18","name":"Stall","diff":8,"prereq":["fz5"],"desc":"Stall","yt":"https://www.youtube.com/shorts/9N2OO59jB5c","mt":"duration"},{"id":"fz19","name":"Cricket Freeze","diff":8,"prereq":["fz4","fz7"],"desc":"Cricket Freeze","yt":"https://www.youtube.com/watch?v=iqcWRuvcg9E","mt":"duration"},{"id":"fz20","name":"Airbaby 2 mains","diff":7,"prereq":["fz10"],"desc":"Airbaby 2 mains","yt":"https://www.youtube.com/watch?v=3YmZUg3kEjY","mt":"duration"},{"id":"fz21","name":"Hand Hop","diff":6,"prereq":["cond2"],"desc":"Saut sur les mains","yt":"https://www.youtube.com/watch?v=bL0YkPCqKu0","mt":"reps"},{"id":"fz22","name":"Handstand Chaise","diff":5,"prereq":["cond1"],"desc":"Handstand en position chaise","yt":"https://www.youtube.com/watch?v=sILppW6mnIM","mt":"duration"},{"id":"fz23","name":"Handstand S Jambes Tendues","diff":6,"prereq":["cond2"],"desc":"Handstand en S jambes tendues","yt":"","mt":"duration"},{"id":"fz24","name":"Handstand Jambes Angle Droit","diff":6,"prereq":["cond2"],"desc":"Handstand jambes a angle droit","yt":"","mt":"duration"}],"powermoves":[{"id":"pm1","name":"Backspin","diff":4,"prereq":["trans2"],"desc":"Rotation sur le dos","yt":"https://www.youtube.com/watch?v=jSZDPywGfOM","mt":"rotations"},{"id":"pm2","name":"Shoulder Roll","diff":3,"prereq":["trans2"],"desc":"Shoulder Roll","yt":"https://www.youtube.com/watch?v=DxQ6RjnXg0Q","mt":"rotations"},{"id":"pm3","name":"Back Rock","diff":2,"prereq":["fw9"],"desc":"Back Rock","yt":"https://www.youtube.com/watch?v=yxlxAYrPcY0","mt":"reps"},{"id":"pm4","name":"Swipes","diff":5,"prereq":["fw11"],"desc":"Swipes","yt":"https://www.youtube.com/watch?v=FzJ2fZwCQ0s","mt":"rotations"},{"id":"pm5","name":"Suicide","diff":4,"prereq":["ac1"],"desc":"Suicide","yt":"https://www.youtube.com/watch?v=g2YDFnEbfpI","mt":"reps"},{"id":"pm6","name":"Windmill","diff":7,"prereq":["fz3","fz4","pm1","cond3"],"minPreq":3,"desc":"Le powermove iconique","yt":"https://www.youtube.com/watch?v=nLDQFiXHDhc","mt":"rotations"},{"id":"pm7","name":"Munchmill","diff":6,"prereq":["pm1","pm6","fz3"],"desc":"Munchmill (Baby Mill)","yt":"https://www.youtube.com/watch?v=lQj70qRnuyM","mt":"rotations"},{"id":"pm8","name":"Headspin","diff":8,"prereq":["fz22","fz23","fz24"],"minPreq":3,"desc":"Rotation sur la tete","yt":"https://www.youtube.com/watch?v=tU7Y8XBhYJY","mt":"rotations"},{"id":"pm9","name":"Headslide","diff":8,"prereq":["pm8"],"desc":"Headslide","yt":"https://www.youtube.com/watch?v=dBGJz60Ynxw","mt":"reps"},{"id":"pm10","name":"UFO","diff":7,"prereq":["cond4","fz4"],"desc":"UFO","yt":"https://www.youtube.com/watch?v=v3d1GjNIYuU","mt":"rotations"},{"id":"pm11","name":"Halos","diff":9,"prereq":["pm6","pm8"],"desc":"Halos","yt":"https://www.youtube.com/watch?v=_1IvJAieCJE","mt":"rotations"},{"id":"pm12","name":"Baby Airflare","diff":8,"prereq":["pm13","pm14","fz21"],"desc":"Baby Airflare","yt":"https://www.youtube.com/watch?v=_u3QbU-5_H8","mt":"rotations"},{"id":"pm13","name":"Sixteen","diff":7,"prereq":["cond2","fz21"],"desc":"Sixteen (powermove)","yt":"https://www.youtube.com/watch?v=TGf38D7kYJE","mt":"rotations"},{"id":"pm14","name":"Nineteen","diff":8,"prereq":["cond7"],"desc":"Nineteen (powermove)","yt":"https://www.youtube.com/watch?v=TKwi8EHnJmg","mt":"rotations"},{"id":"pm15","name":"Flare","diff":9,"prereq":["cond6","fw1"],"minPreq":3,"desc":"Flare","yt":"https://www.youtube.com/watch?v=SZ0-p8C0SQE","mt":"rotations"},{"id":"pm16","name":"1990","diff":10,"prereq":["cond7"],"minPreq":3,"desc":"1990 (Nineteen rotation)","yt":"https://www.youtube.com/watch?v=hcS7I6pGnCw","mt":"rotations"},{"id":"pm17","name":"2000","diff":10,"prereq":["pm16"],"minPreq":3,"desc":"2000","yt":"https://www.youtube.com/watch?v=V21MK8dYo8g","mt":"rotations"},{"id":"pm18","name":"Airflare","diff":10,"prereq":["pm13","cond7","cond5"],"minPreq":3,"desc":"Airflare","yt":"https://www.youtube.com/watch?v=9xYZN7XBm0c","mt":"rotations"},{"id":"pm19","name":"Elbow Airflare","diff":10,"prereq":["pm18","fz7"],"desc":"Elbow Airflare","yt":"https://www.youtube.com/watch?v=fS_-tJJh5I0","mt":"rotations"}],"transitions":[{"id":"trans1","name":"Basic Go-down","diff":1,"desc":"Entree au sol","yt":"https://www.youtube.com/watch?v=j7z68iK_SBk","mt":"reps"},{"id":"trans2","name":"Tracks Epaule Dos","diff":3,"desc":"Transition tracks epaule dos avec coup de pied","yt":"https://www.youtube.com/watch?v=hF2hbRU2-A4","mt":"reps"},{"id":"trans3","name":"Sweep","diff":3,"desc":"Sweep","yt":"https://www.youtube.com/watch?v=WTfuIEsXVbk","mt":"reps"},{"id":"trans4","name":"Thread","diff":4,"desc":"Thread","yt":"https://www.youtube.com/watch?v=X8AkuFrSx_g","mt":"reps"},{"id":"trans5","name":"Get-up","diff":2,"desc":"Sortie du sol","yt":"https://www.youtube.com/watch?v=bA8PgAWD_bI","mt":"reps"},{"id":"trans6","name":"Kip-up","diff":6,"prereq":["cond4","pm3"],"desc":"Releve acrobatique","yt":"https://www.youtube.com/watch?v=p2lRfbD9HxE","mt":"reps"},{"id":"trans7","name":"Freeze to Footwork","diff":4,"prereq":["fz1"],"desc":"Transition freeze vers footwork","yt":"","mt":"reps"},{"id":"trans8","name":"Footwork to Freeze","diff":4,"prereq":["fz1"],"desc":"Transition footwork vers freeze","yt":"","mt":"reps"},{"id":"trans9","name":"Freeze to Powermove","diff":7,"prereq":["fz4","pm6"],"desc":"Transition freeze vers powermove","yt":"","mt":"reps"},{"id":"trans10","name":"Powermove to Freeze","diff":7,"prereq":["pm6","fz4"],"desc":"Transition powermove vers freeze","yt":"","mt":"reps"}],"acrobatics":[{"id":"ac1","name":"Roulade avant","diff":1,"desc":"Roulade basique","yt":"https://www.youtube.com/watch?v=t5EqiH-g4aY","mt":"reps"},{"id":"ac2","name":"Roulade arriere","diff":2,"desc":"Roulade en arriere","yt":"https://www.youtube.com/watch?v=v8LB2C4TYn8","mt":"reps"},{"id":"ac3","name":"Rondade","diff":4,"prereq":["ac4"],"desc":"Rondade","yt":"https://www.youtube.com/watch?v=xz_z3c_qS0w","mt":"reps"},{"id":"ac4","name":"Roue","diff":2,"desc":"Roue","yt":"https://www.youtube.com/watch?v=M_fsCdgEMQs","mt":"reps"},{"id":"ac5","name":"Roue 1 main gauche","diff":5,"prereq":["ac4"],"desc":"Roue avec main gauche seulement","yt":"https://www.youtube.com/watch?v=8-9DsSvSHg0","mt":"reps"},{"id":"ac6","name":"Roue 1 main droite","diff":5,"prereq":["ac4"],"desc":"Roue avec main droite seulement","yt":"https://www.youtube.com/watch?v=8-9DsSvSHg0","mt":"reps"},{"id":"ac7","name":"Roue sans les mains","diff":7,"prereq":["ac4","ac5","ac6"],"desc":"Roue sans contact des mains","yt":"https://www.youtube.com/watch?v=Nl8KVpyGT1Y","mt":"reps"},{"id":"ac8","name":"Makaku","diff":7,"prereq":["cond2","ac3","cond3"],"desc":"Makaku (Handspring avant)","yt":"https://www.youtube.com/watch?v=vHyDKL8Mink","mt":"reps"},{"id":"ac9","name":"Handspring arriere","diff":7,"prereq":["cond3","cond2","ac2"],"desc":"Handspring arriere","yt":"https://www.youtube.com/watch?v=xbQJ1B0fZ2Y","mt":"reps"},{"id":"ac10","name":"Flip avant","diff":8,"prereq":["cond2","cond3"],"desc":"Flip avant","yt":"https://www.youtube.com/watch?v=njPY5pzTJv0","mt":"reps"},{"id":"ac11","name":"Flip arriere","diff":8,"prereq":["cond2","cond3"],"desc":"Flip arriere (a faire accompagne)","yt":"https://www.youtube.com/watch?v=xD2ojBQRAYo","mt":"reps"},{"id":"ac12","name":"Salto arriere","diff":9,"prereq":["ac11"],"desc":"Salto arriere (danger - accompagne)","yt":"https://www.youtube.com/watch?v=qGvJa1V03uk","mt":"reps"},{"id":"ac13","name":"Gainer","diff":10,"prereq":["ac4"],"desc":"Gainer","yt":"https://www.youtube.com/watch?v=dC_vU1HrRto","mt":"reps"}],"conditioning":[{"id":"cond1","name":"Handstand mur","diff":2,"desc":"Tenir 60 secondes contre mur","yt":"https://www.youtube.com/watch?v=tUNQ0H8niF8","mt":"duration"},{"id":"cond2","name":"Handstand libre","diff":5,"prereq":["cond1"],"desc":"Tenir 30 secondes sans support","yt":"https://www.youtube.com/watch?v=vHyDKL8Mink","mt":"duration"},{"id":"cond3","name":"Bridge","diff":3,"desc":"Tenir 60 secondes","yt":"https://www.youtube.com/watch?v=E1QzCMfzH8E","mt":"duration"},{"id":"cond4","name":"Planche gainage","diff":2,"desc":"Tenir 90 secondes","yt":"https://www.youtube.com/watch?v=pSHHbI1_DoY","mt":"duration"},{"id":"cond5","name":"Hollow Body","diff":4,"prereq":["cond4"],"desc":"Tenir 60 secondes","yt":"https://www.youtube.com/watch?v=ky7V3rlR4to","mt":"duration"},{"id":"cond6","name":"Planche main et coude 45s","diff":7,"prereq":["cond4"],"desc":"Planche sur mains et coudes 45 secondes face et chaque cote","yt":"","mt":"duration"},{"id":"cond7","name":"Handstand 1 main 4s","diff":8,"prereq":["cond2"],"desc":"Handstand sur 1 main pendant 4 secondes chaque main","yt":"","mt":"duration"},{"id":"cond8","name":"20 pompes","diff":3,"desc":"Faire 20 pompes consecutives","yt":"","mt":"reps"}]};
+const CATS=[
+{id:'topRocks',name:'Toprock',icon:'🎤'},
+{id:'footwork',name:'Footwork',icon:'👟'},
+{id:'freezes',name:'Freezes',icon:'❄️'},
+{id:'powermoves',name:'Powermoves',icon:'🌪️'},
+{id:'transitions',name:'Transitions',icon:'🔄'},
+{id:'acrobatics',name:'Acrobaties',icon:'🤸'},
+{id:'conditioning',name:'Conditioning',icon:'💪'}
+];
+function AuthForm(){
+const[isLogin,setIsLogin]=useState(true);
+const[email,setEmail]=useState('');
+const[password,setPassword]=useState('');
+const[error,setError]=useState('');
+const handleSubmit=async(e)=>{
+e.preventDefault();setError('');
+try{
+if(isLogin){LocalAuth.signIn(email,password)}else{LocalAuth.signUp(email,password)}
+window.location.reload()
+}catch(err){setError(err.message)}
+};
+return(
+<div className="auth-container">
+<div className="auth-box">
+<h1 className="auth-logo">COACH BREAKING</h1>
+<p style={{textAlign:'center',marginBottom:'20px',opacity:0.7,fontSize:'0.9rem'}}>110+ mouvements professionnels</p>
+{error&&<div className="error-msg">{error}</div>}
+<form onSubmit={handleSubmit}>
+<div className="input-group">
+<label>Email</label>
+<input type="email" value={email} onChange={(e)=>setEmail(e.target.value)} required placeholder="ton@email.com"/>
+</div>
+<div className="input-group">
+<label>Mot de passe</label>
+<input type="password" value={password} onChange={(e)=>setPassword(e.target.value)} required placeholder="password" minLength="6"/>
+</div>
+<button type="submit" className="btn btn-primary">
+{isLogin?'Se connecter':"S'inscrire"}
+</button>
+<button type="button" className="btn btn-secondary" onClick={()=>setIsLogin(!isLogin)}>
+{isLogin?"Pas de compte ? S'inscrire":'Deja un compte ? Se connecter'}
+</button>
+</form>
+<div style={{marginTop:'20px',fontSize:'0.75rem',textAlign:'center',opacity:0.7}}>Donnees sauvegardees localement</div>
+</div>
+</div>
+);
+}
+function MoveCard({move,userProgress,onUpdate,allMoves,onPrereqClick}){
+const[showModal,setShowModal]=useState(false);
+const progress=userProgress[move.id]||{level:0,successCount:0,history:[],bestRecord:0};
+const prereqArray=move.prereq||[];
+const isLocked=prereqArray.length>0?!prereqArray.every(pid=>{const pp=userProgress[pid];const ml=move.minPreq||3;return pp&&pp.level>=ml}):false;
+const handleClick=()=>{if(!isLocked)setShowModal(true)};
+const[reps,setReps]=useState(progress.bestRecord||5);
+const[quality,setQuality]=useState('Correct');
+const handleValidate=()=>{
+const newHistory=[...(progress.history||[]),{date:Date.now(),reps,quality}].slice(-10);
+const newBest=Math.max(progress.bestRecord||0,reps);
+const newCount=(progress.successCount||0)+1;
+let newLevel=progress.level||0;
+if(newCount>=1&&newLevel===0)newLevel=1;
+if(newCount>=5&&quality!=='Brouillon'&&newLevel===1)newLevel=2;
+if(newCount>=10&&(quality==='Propre'||quality==='Parfait')&&newLevel===2)newLevel=3;
+onUpdate(move.id,{level:newLevel,successCount:newCount,lastPracticed:Date.now(),history:newHistory,bestRecord:newBest});
+if(newLevel===3&&progress.level<3)alert('Mouvement maitrise!');
+setShowModal(false);
+};
+const renderStars=()=>'⭐'.repeat(progress.level||0)+'☆'.repeat(3-(progress.level||0));
+const vid=getYouTubeId(move.yt);
+const measureLabel=move.mt==='duration'?'secondes':move.mt==='rotations'?'rotations':move.mt==='cycles'?'cycles':'repetitions';
+const measureUnit=move.mt==='duration'?'s':move.mt==='rotations'?'rot':move.mt==='cycles'?'cyc':'rep';
+return(
+<>
+<div className={`card ${isLocked?'locked':''} fade-in`} onClick={handleClick} id={`move-${move.id}`}>
+<div className="card-header">
+<div className="card-name">{move.name}</div>
+<div className="card-stars">{renderStars()}</div>
+</div>
+<div className="card-diff">Difficulte: {'🔥'.repeat(Math.min(move.diff,5))}</div>
+{progress.bestRecord>0&&<div style={{fontSize:'0.85rem',color:'var(--tertiary)',marginTop:'5px'}}>Record: {progress.bestRecord} {measureUnit}</div>}
+{move.yt?<div className="video-badge">Video disponible</div>:<div className="video-badge no-video-badge">Video a ajouter</div>}
+{isLocked&&<div className="locked-badge">Verrouille</div>}
+{progress.level>=3&&<div className="mastered-badge">Maitrise!</div>}
+{prereqArray.length>0&&<div className="prereqs">
+<div style={{fontSize:'0.75rem',marginBottom:'5px',opacity:0.7}}>Prerequis:</div>
+{prereqArray.map(pid=>{const pm=allMoves[pid];const pp=userProgress[pid];const ml=move.minPreq||3;const ok=pp&&pp.level>=ml;
+return<div key={pid} className={`prereq-item ${ok?'done':'pending'}`} onClick={(e)=>{e.stopPropagation();onPrereqClick(pid)}}>
+{ok?'✅':'⭕'} {pm?.name||pid}
+</div>})}
+</div>}
+</div>
+{showModal&&<div className="modal" onClick={()=>setShowModal(false)}>
+<div className="modal-content" onClick={(e)=>e.stopPropagation()}>
+<button className="modal-close" onClick={()=>setShowModal(false)}>×</button>
+<h2 className="modal-title">{move.name}</h2>
+{vid?<>
+<a href={move.yt} target="_blank" rel="noopener noreferrer" style={{display:'block',textAlign:'center',padding:'20px',background:'linear-gradient(135deg,var(--primary),var(--secondary))',borderRadius:'15px',color:'white',textDecoration:'none',marginBottom:'20px',fontSize:'1.2rem',fontWeight:'bold',transition:'all 0.3s',boxShadow:'0 4px 15px rgba(230,57,70,0.4)'}}>
+🎥 VOIR LA VIDEO SUR YOUTUBE
+</a>
+<div style={{fontSize:'0.85rem',textAlign:'center',opacity:0.7,marginBottom:'20px'}}>
+(Certaines videos YouTube ne peuvent pas etre integrees directement)
+</div>
+</>:
+<div className="video-container"><div className="video-placeholder"><div style={{fontSize:'3rem'}}>📹</div><div style={{marginTop:'10px'}}>Video a ajouter</div><div style={{fontSize:'0.8rem',marginTop:'5px',opacity:0.7}}>Utilise onglet Admin</div></div></div>}
+<div style={{marginBottom:'20px',lineHeight:'1.6'}}>
+<strong>Difficulte:</strong> {'🔥'.repeat(Math.min(move.diff,5))}<br/>
+{move.desc}
+</div>
+<div className="validation-section">
+<h3 style={{marginBottom:'15px'}}>Progression</h3>
+<div style={{fontSize:'2rem',textAlign:'center',marginBottom:'15px'}}>{renderStars()}</div>
+<div style={{textAlign:'center',marginBottom:'15px',opacity:0.8}}>{progress.successCount||0} validations</div>
+{progress.level<3&&<>
+<div className="slider-container">
+<div className="slider-label">
+<span>{measureLabel.charAt(0).toUpperCase()+measureLabel.slice(1)}</span>
+<span style={{color:'var(--primary)'}}>{reps}</span>
+</div>
+<input type="range" className="slider" min="1" max={move.mt==='duration'?120:50} value={reps} onChange={(e)=>setReps(parseInt(e.target.value))}/>
+</div>
+<div style={{marginBottom:'10px',fontWeight:600}}>Qualite execution:</div>
+<div className="quality-opts">
+{['Brouillon','Correct','Propre','Parfait'].map(q=>
+<div key={q} className={`quality-opt ${quality===q?'selected':''}`} onClick={()=>setQuality(q)}>{q}</div>
+)}
+</div>
+<button className="btn-validate" onClick={handleValidate}>Valider cette session</button>
+</>}
+{progress.level>=3&&<div style={{marginTop:'20px',padding:'15px',background:'rgba(76,175,80,0.2)',borderRadius:'10px',textAlign:'center'}}>
+<strong>Reussi {progress.successCount} fois</strong>
+<p style={{fontSize:'0.85rem',marginTop:'5px',opacity:0.8}}>Continue de pratiquer regulierement</p>
+</div>}
+</div>
+{(progress.history||[]).length>0&&<div className="history-list">
+<h3 style={{marginBottom:'10px'}}>Historique</h3>
+{(progress.history||[]).slice(-5).reverse().map((h,i)=>
+<div key={i} className="history-item">
+<span>{new Date(h.date).toLocaleDateString()}</span>
+<span>{h.reps} {measureUnit}</span>
+<span>{h.quality}</span>
+</div>
+)}
+</div>}
+<div style={{marginTop:'20px',padding:'15px',background:'rgba(255,200,0,0.1)',borderRadius:'10px',fontSize:'0.9rem'}}>
+<strong>Securite</strong>
+<p style={{marginTop:'5px'}}>Echauffe-toi toujours. Arrete si douleur.</p>
+</div>
+</div>
+</div>}
+</>
+);
+}
+function Dashboard({userProgress}){
+const allMoves=[];
+Object.values(INITIAL_MOVES).forEach(cat=>allMoves.push(...cat));
+const masteredCount=Object.values(userProgress).filter(p=>p.level>=3).length;
+const inProgressCount=Object.values(userProgress).filter(p=>p.level>0&&p.level<3).length;
+const totalCount=allMoves.length;
+return(
+<div className="fade-in">
+<div className="stats-grid">
+<div className="stat-card"><div className="stat-value">{masteredCount}</div><div className="stat-label">Maitrises</div></div>
+<div className="stat-card"><div className="stat-value">{inProgressCount}</div><div className="stat-label">En cours</div></div>
+<div className="stat-card"><div className="stat-value">{Math.round((masteredCount/totalCount)*100)}%</div><div className="stat-label">Progression</div></div>
+<div className="stat-card"><div className="stat-value">{totalCount}</div><div className="stat-label">Total</div></div>
+</div>
+<div style={{background:'rgba(255,255,255,0.05)',border:'2px solid var(--primary)',borderRadius:'15px',padding:'30px'}}>
+<h2 style={{color:'var(--primary)',marginBottom:'15px'}}>Continue!</h2>
+<p style={{lineHeight:'1.6',opacity:0.9}}>
+Tu as maitrise <strong>{masteredCount}</strong> mouvements sur {totalCount}.
+{inProgressCount>0&&` ${inProgressCount} en cours.`}
+{' '}Entraine-toi regulierement!
+</p>
+</div>
+</div>
+);
+}
+function AdminPanel({onUpdateVideo}){
+const[selectedCat,setSelectedCat]=useState('');
+const[selectedMove,setSelectedMove]=useState('');
+const[videoUrl,setVideoUrl]=useState('');
+const[success,setSuccess]=useState('');
+const moves=selectedCat?INITIAL_MOVES[selectedCat]||[]:[];
+const handleSave=()=>{
+if(!selectedMove||!videoUrl){alert('Selectionne mouvement et URL');return}
+onUpdateVideo(selectedCat,selectedMove,videoUrl);
+setSuccess(`Video ajoutee pour ${moves.find(m=>m.id===selectedMove)?.name}`);
+setVideoUrl('');
+setTimeout(()=>setSuccess(''),3000);
+};
+return(
+<div className="admin-section fade-in">
+<h2 className="admin-title">Admin - Ajouter videos</h2>
+<p style={{marginBottom:'20px',opacity:0.8}}>Ajoute les URLs YouTube</p>
+{success&&<div style={{padding:'15px',background:'rgba(76,175,80,0.2)',borderRadius:'10px',marginBottom:'20px',color:'var(--success)'}}>{success}</div>}
+<div className="input-group">
+<label>Categorie</label>
+<select className="input-group select" value={selectedCat} onChange={(e)=>{setSelectedCat(e.target.value);setSelectedMove('');setVideoUrl('')}}>
+<option value="">Categorie</option>
+{CATS.map(c=><option key={c.id} value={c.id}>{c.icon} {c.name}</option>)}
+</select>
+</div>
+{selectedCat&&<div className="input-group">
+<label>Mouvement</label>
+<select className="input-group select" value={selectedMove} onChange={(e)=>{setSelectedMove(e.target.value);const m=moves.find(mv=>mv.id===e.target.value);setVideoUrl(m?.yt||'')}}>
+<option value="">Mouvement</option>
+{moves.map(m=><option key={m.id} value={m.id}>{m.name} {m.yt?'✅':''}</option>)}
+</select>
+</div>}
+{selectedMove&&<div className="input-group">
+<label>URL YouTube</label>
+<input type="url" value={videoUrl} onChange={(e)=>setVideoUrl(e.target.value)} placeholder="https://youtube.com/watch?v=..."/>
+<button className="btn btn-primary" onClick={handleSave}>Sauvegarder</button>
+</div>}
+</div>
+);
+}
+function App(){
+const[user,setUser]=useState(null);
+const[loading,setLoading]=useState(true);
+const[userProgress,setUserProgress]=useState({});
+const[movesData,setMovesData]=useState(INITIAL_MOVES);
+const[activeTab,setActiveTab]=useState('dashboard');
+const[expandedCats,setExpandedCats]=useState(Object.fromEntries(CATS.map(c=>[c.id,true])));
+const allMoves={};
+Object.entries(movesData).forEach(([cat,moves])=>{
+moves.forEach(m=>{allMoves[m.id]=m});
+});
+useEffect(()=>{
+const cu=LocalAuth.getCurrentUser();
+setUser(cu);
+if(cu){
+const sp=localStorage.getItem(`progress_${cu.uid}`);
+if(sp)setUserProgress(JSON.parse(sp));
+const sv=localStorage.getItem(`videos_${cu.uid}`);
+if(sv)setMovesData(JSON.parse(sv));
+}
+setLoading(false);
+},[]);
+const updateProgress=(moveId,progress)=>{
+if(!user)return;
+const np={...userProgress,[moveId]:progress};
+setUserProgress(np);
+localStorage.setItem(`progress_${user.uid}`,JSON.stringify(np));
+};
+const updateVideo=(cat,moveId,url)=>{
+const newData={...movesData};
+const move=newData[cat].find(m=>m.id===moveId);
+if(move){
+move.yt=url;
+setMovesData(newData);
+if(user)localStorage.setItem(`videos_${user.uid}`,JSON.stringify(newData));
+}
+};
+const scrollToMove=(moveId)=>{
+const move=allMoves[moveId];
+if(move){
+let cat='';
+Object.entries(movesData).forEach(([c,moves])=>{
+if(moves.find(m=>m.id===moveId))cat=c;
+});
+if(cat){
+setExpandedCats(prev=>({...prev,[cat]:true}));
+setActiveTab('moves');
+setTimeout(()=>{
+const el=document.getElementById(`move-${moveId}`);
+if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+},100);
+}
+}
+};
+if(loading)return<div style={{textAlign:'center',padding:'40px',fontSize:'1.2rem'}}>Chargement...</div>;
+if(!user)return<AuthForm/>;
+return(
+<div className="container">
+<header className="header">
+<h1 className="title">COACH BREAKING</h1>
+<div style={{display:'flex',alignItems:'center',gap:'15px',flexWrap:'wrap'}}>
+<span style={{fontSize:'0.9rem',opacity:0.8}}>{user.email}</span>
+<button className="btn-logout" onClick={()=>{LocalAuth.signOut();window.location.reload()}}>Deconnexion</button>
+</div>
+</header>
+<nav className="tabs">
+<div className={`tab ${activeTab==='dashboard'?'active':''}`} onClick={()=>setActiveTab('dashboard')}>Dashboard</div>
+<div className={`tab ${activeTab==='moves'?'active':''}`} onClick={()=>setActiveTab('moves')}>Mouvements</div>
+<div className={`tab ${activeTab==='admin'?'active':''}`} onClick={()=>setActiveTab('admin')}>Admin</div>
+</nav>
+{activeTab==='dashboard'&&<Dashboard userProgress={userProgress}/>}
+{activeTab==='admin'&&<AdminPanel onUpdateVideo={updateVideo}/>}
+{activeTab==='moves'&&<div>
+{CATS.map(cat=>{
+const moves=movesData[cat.id]||[];
+const completed=moves.filter(m=>userProgress[m.id]?.level>=3).length;
+return(
+<div key={cat.id} className="cat-section fade-in">
+<div className="cat-header" onClick={()=>setExpandedCats(prev=>({...prev,[cat.id]:!prev[cat.id]}))}>
+<h2 className="cat-title">{cat.icon} {cat.name}</h2>
+<span className="cat-count">{completed}/{moves.length}</span>
+</div>
+{expandedCats[cat.id]&&<div className="grid">
+{moves.map(move=><MoveCard key={move.id} move={move} userProgress={userProgress} onUpdate={updateProgress} allMoves={allMoves} onPrereqClick={scrollToMove}/>)}
+</div>}
+</div>
+);
+})}
+</div>}
+</div>
+);
+}
+ReactDOM.render(<App/>,document.getElementById('root'));
+</script>
+</body>
+</html>
